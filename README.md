@@ -5,6 +5,11 @@ identical across several *Drosophila* connectomes. This repo holds the write-up,
 neuron mapping and figures for a 10,672-neuron weakly connected subgraph that is induced and
 isomorphic across three distinct animals: BANC, FAFB and MCNS.
 
+Griffin Munhall wrote this as the qualification challenge for a summer 2026 internship with the
+Princeton FlyWire group. The internship project that followed is
+[flywire-copilot](https://github.com/grffn9/flywire-copilot), an MCP server that lets AI
+assistants answer questions about the fly connectome.
+
 ![Directed network graph of the shared 10,672-neuron circuit](assets/figures/fig1-network-hierarchy.png)
 
 ## Results
