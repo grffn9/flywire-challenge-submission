@@ -29,7 +29,7 @@ How the best weakly connected N grew as the method changed:
 
 | Stage | Weakly connected N | Strongly connected N |
 | :--- | ---: | ---: |
-| McSplit-style branch and bound, seeded by rare WL colors | 6,386 | 108 (after 24 hours) |
+| McSplit-style matcher, seeded by rare signatures (greedy growth for weak, branch and bound for strong) | 6,386 | 108 (after 24 hours) |
 | Randomized-restart greedy, parallel restarts | 7,325 | 202 |
 | Iterated local search (ILS) | 7,325 | 229 nominal, about 95 once hub-and-pendant stars are forbidden |
 | ILS with deterministic greedy repair | 8,459, then 9,436 | |
@@ -48,6 +48,8 @@ locally. Larger kicks break the tree-like structure and the search stalls.
 
 ## Approach
 
+[`METHOD.md`](METHOD.md) covers the matching rule, the search and what did not work in more detail.
+
 The maximum common induced subgraph problem over three directed graphs is NP-hard, so the
 solver is an anytime search. It holds one verified solution in memory and replaces it only
 with a larger verified one, so a valid answer exists whenever it is stopped.
@@ -61,8 +63,8 @@ with a larger verified one, so a valid answer exists whenever it is stopped.
    which cuts the branching factor during expansion.
 3. **Growth.** From each seed, a deterministic minimum-degree walk adds a node only if the
    subgraph stays weakly connected and its induced edge set stays identical in all three graphs.
-   This walk beat randomized growth and produced shorter, bushier strands that held up better
-   under later perturbation.
+   This walk beat randomized growth (6,386 neurons against about 4,722), which produced shorter,
+   bushier strands.
 4. **Refinement.** Deterministic-repair ILS: remove about 2% of nodes, keep the largest valid
    connected component, regrow it deterministically, and accept the result if it has more
    nodes. The final run did this across parallel workers that shared their best motifs.
@@ -105,6 +107,7 @@ references.
 
 ```
 README.md          this write-up: method, results, reproduction steps
+METHOD.md          how the solver worked, and what did not work
 science.md         biological interpretation, figures and references
 network.csv        the final mapping (columns: BANC 626, FAFB 783, MCNS 0.9 root IDs)
 assets/figures/    fig1 network graph (radial layout), fig2 sample neurons as Codex 3D meshes
